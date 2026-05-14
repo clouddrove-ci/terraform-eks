@@ -10,7 +10,7 @@ variable "region" {
 }
 
 variable "vpc" {
-  type = "map"
+  type = map(string)
   default = {
     main          = "10.0.0.0/16"
     subnet-1a-prv = "10.0.32.0/20"
@@ -28,7 +28,7 @@ variable "external-ip" {
 
 variable "nodes_defaults" {
   description = "Default values for target groups as defined by the list of maps."
-  type        = "map"
+  type        = map(string)
 
   default = {
     name                 = "eks-nodes"    # Name for the eks workers.
@@ -45,7 +45,7 @@ variable "nodes_defaults" {
 
 variable "cluster_defaults" {
   description = "Default values for target groups as defined by the list of maps."
-  type        = "map"
+  type        = map(string)
 
   default = {
     name = "eks-cluster" # Name for the eks cluster.
